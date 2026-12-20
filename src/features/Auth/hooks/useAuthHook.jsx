@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { useForm } from 'react-hook-form';
+import { loginUserApi } from '../api/authApi';
 
 export const useAuth = () => {
     let navigate = useNavigate();
@@ -19,6 +20,15 @@ export const useAuth = () => {
 
     const loginForm = async (data) => {
         console.log("login", data);
+
+        // api call:
+        try {
+            let response = await loginUserApi(data);
+            console.log(response);
+            
+        } catch(error) {
+            console.log("error", error);
+        }
     }
 
     // ===========
