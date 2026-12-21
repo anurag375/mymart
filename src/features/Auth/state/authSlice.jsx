@@ -13,7 +13,7 @@ const authSlice = createSlice({
         addUser: (state, action) => {
             state.user = action.payload;
             state.isAuthenticated = true;
-            // state.isLoading = false;
+            state.isLoading = false;
         },
         removeUser: (state) => {
             state.user = null;

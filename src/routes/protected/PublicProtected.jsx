@@ -1,11 +1,16 @@
-import { Outlet } from 'react-router'
+import { useSelector } from 'react-redux';
+import { Navigate, Outlet } from 'react-router'
 
 const PublicProtected = () => {
-  return (
-    <div>
-      <Outlet />
-    </div>
-  )
+  let {isAuthenticated, user, isLoading} = useSelector((store) => store.auth);
+
+  if (isLoading) return <h1>Loading state...</h1>;
+
+  if(user) {
+    return <Navigate to={"/main"} />;
+  }
+  
+  return <Outlet />;
 }
 
 export default PublicProtected
