@@ -12,20 +12,31 @@ import OrderPage from '../features/Orders/ui/pages/OrderPage'
 import PublicProtected from './protected/PublicProtected'
 import { useDispatch } from "react-redux";
 import { useEffect } from 'react'
-import { hydrateUserApi } from '../features/Auth/api/authApi'
-import { addUser } from '../features/Auth/state/authSlice'
+// import { hydrateUserApi } from '../features/Auth/api/authApi'
+// import { addUser } from '../features/Auth/state/authSlice'
+import { hydrateUserAction } from '../features/Auth/state/authAction'
 
 const AppRoutes = () => {
 
     let dispatch = useDispatch();
 
-    useEffect(() => {
-        (async () => {
-            try {
-                let response = await hydrateUserApi();
-                console.log("hydration done: ", response);
+    // useEffect(() => {
+    //     (async () => {
+    //         try {
+    //             let response = await hydrateUserApi();
+    //             console.log("hydration done: ", response);
 
-                dispatch(addUser(response));
+    //             dispatch(addUser(response));
+    //         } catch (error) {
+    //             console.log("error in hydration..", error);
+    //         }
+    //     })();
+    // }, []);
+
+    useEffect(() => {
+        (() => {
+            try {
+               dispatch(hydrateUserAction());
             } catch (error) {
                 console.log("error in hydration..", error);
             }

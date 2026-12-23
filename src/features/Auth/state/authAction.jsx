@@ -19,3 +19,26 @@ export const loginUserAction = createAsyncThunk(
     }
   }
 );
+
+
+export const hydrateUserAction = createAsyncThunk(
+  "/auth/hydrate",
+  async (_, thunkApi) => {
+    let token = localStorage.getItem("accessToken");
+
+    try {
+      let res = await api.get("/auth/me", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      console.log("response from hydration api", res);
+      
+      return res.data;
+    } catch (error) {
+      toast.error("Unauthorized user");     // hydration failed
+      return thunkApi.rejectWithValue("Unauthorized user");
+    }
+  }
+);
