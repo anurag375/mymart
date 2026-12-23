@@ -1,10 +1,11 @@
 import React from 'react'
 import {Outlet} from 'react-router'
+import Navbar from '../../shared/ui/components/navbar'
 
 const MainLayout = () => {
   return (
     <div>
-      navbar
+      <Navbar />
       <div>
         <Outlet />
       </div>
