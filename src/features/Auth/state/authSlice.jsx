@@ -1,4 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit'
+import { loginUserAction } from './authAction';
 
 const authSlice = createSlice({
     name: 'auth',
@@ -7,6 +8,7 @@ const authSlice = createSlice({
         user: null,
         isAuthenticated: false,
         isLoading: true,
+        // isLoading: false,
     },
 
     reducers: {
@@ -21,6 +23,22 @@ const authSlice = createSlice({
             // state.isLoading = true;
         },
     },
+
+    extraReducers: (builder) => {
+    builder
+      .addCase(loginUserAction.pending, (state, action) => {
+        state.isLoading = true;
+      })
+      .addCase(loginUserAction.fulfilled, (state, action) => {
+        state.user = action.payload;
+        state.isAuthenticated = true;
+        state.isLoading = false;
+      })
+      .addCase(loginUserAction.rejected, (state, action) => {
+        state.isLoading = false;
+      })
+  },
+
 });
 
 export const {addUser, removeUser} = authSlice.actions;

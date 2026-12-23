@@ -1,9 +1,10 @@
 import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
-import { loginUserApi } from '../api/authApi';
+// import { loginUserApi } from '../api/authApi';
 import { useDispatch } from 'react-redux';
 import { toast } from "react-toastify";
 import { addUser } from '../../Auth/state/authSlice';
+import { loginUserAction } from '../state/authAction';
 
 export const useAuth = () => {
     let navigate = useNavigate();
@@ -27,10 +28,12 @@ export const useAuth = () => {
 
         // api call:
         try {
-            let response = await loginUserApi(data);
-            console.log("done: ", response);
-            dispatch(addUser(response));
-            toast.success("user logged in..");
+            // let response = await loginUserApi(data);
+            // console.log("done: ", response);
+            // dispatch(addUser(response));
+            // toast.success("user logged in..");
+            
+            dispatch(loginUserAction(data));
             
         } catch(error) {
             console.log("error", error);
