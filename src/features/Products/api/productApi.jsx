@@ -8,3 +8,12 @@ export const getAllProductsApi = async() => {
         console.log(error);        
     }
 }
+
+export const getProductCategories = async() => {
+    try{
+        let res = await api.get('/products/categories');
+        return res.data;
+    } catch(error) {
+        console.log(error);        
+    }
+}
