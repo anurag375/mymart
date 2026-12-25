@@ -1,8 +1,10 @@
 import { api } from "../../../config/api";
 
-export const getAllProductsApi = async() => {
+export const getAllProductsApi = async(search) => {
     try {
-        let res = await api.get('/products');
+        let  url = search ? `/products/search?q=${search}` : "/products/";
+
+        let res = await api.get(url);
         return res.data;
     } catch(error) {
         console.log(error);        
